@@ -24,15 +24,17 @@ Web (the site in the phone's browser)
 - `bash scripts/web/gesture.sh tap X Y | scroll down|up | swipe X1 Y1 X2 Y2 | long-press X Y | back | enter | reload`
 - A drop-down list draws no picker here: the screen lists its `options`, pick one with
   `bash scripts/web/gesture.sh choose X Y "option"`.
-- Type: `python3 scripts/web/type.py "text"` (tap the field first).
+- Type: `python3 scripts/web/type.py "text"` (tap the field first). For a secret: `python3 scripts/web/type.py --env NAME`.
 - A link to a blocked host is not loaded: the screen says where it would have gone. A link that
   opens a new tab brings it to the front; `back` closes it.
 
 ## Rules
 - SAFETY RULES FOR THE PMK TEST SITE (RD test site, test coins only; these override every other rule):
   - Credentials come ONLY from the environment variables PMK_LOGIN_EMAIL and PMK_LOGIN_PASSWORD. Type them
-    with shell expansion, exactly like this, and never write their values anywhere:
-    `python3 scripts/web/type.py "$PMK_LOGIN_EMAIL"` and `python3 scripts/web/type.py "$PMK_LOGIN_PASSWORD"`.
+    by passing the variable NAME to the script with --env, exactly like this, and never write their values anywhere:
+    `python3 scripts/web/type.py --env PMK_LOGIN_EMAIL` and `python3 scripts/web/type.py --env PMK_LOGIN_PASSWORD`.
+    The script reads the value itself. Do NOT use `$VARIABLE` expansion in any command (a command with a
+    variable in it is blocked), and never type the value as literal text.
     Never run echo, printenv, env or anything that prints them. Never put the e-mail or password (or a
     part of it) into report.md, findings.json, notes, screenshot captions or any other output.
     If a screen shows a password in clear text (eye icon on), turn it off or do not take that screenshot.
