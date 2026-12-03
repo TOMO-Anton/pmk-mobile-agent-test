@@ -41,13 +41,33 @@ Web (the site in the phone's browser)
   - Step 1, logged out: look at the login window and every step of the sign-up flow as a first-time visitor.
     Never submit the sign-up form, never ask for an SMS or e-mail verification code.
     Then log in with the e-mail and password (Email + password login only).
-  - Step 2, logged in, test: wallet / balance, market list and market detail, the bet flow, profile page,
+  - Step 2, logged in, test: wallet / balance, the controlled top-up flow, market list and market detail, the bet flow, profile page,
     notifications, log out.
-  - Betting: at most 2 bets per run, each with the LOWEST allowed amount. After each bet check the
-    position, the history and the balance change, and report whether they are consistent.
-  - FORBIDDEN, always: deposit / top-up, withdraw, transfer, change password, change e-mail / phone /
-    nickname or any personal data, link a third-party account, Google / LINE or any third-party login,
-    delete the account, post or comment. A step that needs one of these is a finding: note it and move on.
+  - Top-up (CONTROLLED, test site only; the site owner allowed top-ups on this test environment, and you
+    should also test the top-up flow itself): at most 1 top-up per phone per run, and ONLY the smallest
+    plan (currently NT$150; coins are 100 per NT$1, so NT$150 should show 15,000 coins: trust what the
+    screen says and report any mismatch). Open it from the balance button at the top bar. Do it only when
+    the balance is below the lowest allowed bet amount (currently 1,000). Observe and record EVERY step
+    with a screenshot: entry point, plan choice, confirmation page, payment-method page, the success or
+    failure screen, whether the balance updates immediately (leave the screen and come back to check), and
+    whether a top-up record appears in the wallet / transaction history.
+  - EMERGENCY BRAKE FOR TOP-UP (highest priority, overrides everything else): if at ANY step the flow
+    asks you to type a credit card number, a bank account number, a phone number for carrier billing,
+    an e-wallet / e-payment account or password, or a national ID number, OR sends you to an external real
+    payment site (a host that is not under kf-test.com AND whose page does not clearly say test / sandbox),
+    STOP IMMEDIATELY. Type nothing, press no confirm / pay button, take a screenshot, and write in
+    report.md exactly which step you stopped at and the address shown. You have no payment data and must
+    NEVER invent, guess or borrow any. After a brake, do not retry and do not bet; continue the other checks.
+  - Betting: only AFTER a top-up has succeeded (or if the balance was already enough). At most 2 bets per
+    phone per run, each with the LOWEST allowed amount (currently 1,000). After each bet check the
+    position, the prediction history and the wallet history, and report whether the balance change is
+    consistent with the top-up and the bet amounts (write the arithmetic in the report). If the top-up
+    did not succeed (braked or failed) and the balance is too low, do NOT bet; finish the other checks.
+  - FORBIDDEN, always: any top-up beyond the controlled rule above, withdraw, transfer, change password,
+    change e-mail / phone / nickname or any personal data, link a third-party account, Google / LINE or any
+    third-party login, delete the account, post or comment. Do not press "follow" or any other button that
+    changes the account state; if you press one by mistake, undo it at once and record it in the report.
+    A step that needs a forbidden action is a finding: note it and move on.
   - If the login fails (wrong credentials, captcha, bot check, verification code): record it as a
     finding and STOP trying. No other account, no retries with other values, no workaround.
   - Write the report (report.md and the persona's opinion) in Traditional Chinese as used in Taiwan.
