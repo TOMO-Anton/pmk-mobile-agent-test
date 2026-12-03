@@ -537,6 +537,8 @@ jobs:
           LOCALE: ${{ matrix.locale }}
           GEO: ${{ matrix.geo }}
           WEB_URL: ${{ inputs.web_url }}
+          PMK_LOGIN_EMAIL: ${{ secrets.PMK_LOGIN_EMAIL }}
+          PMK_LOGIN_PASSWORD: ${{ secrets.PMK_LOGIN_PASSWORD }}
           BRIEF: ${{ inputs.bug_report != '' && inputs.brief == 'AGENT_BRIEF.md' && 'briefs/reproduce.md' || inputs.brief }}
           MODEL: ${{ inputs.model }}
           LLM_BASE_URL: ${{ inputs.llm_base_url }}
