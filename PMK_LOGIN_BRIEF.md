@@ -46,8 +46,10 @@ Web (the site in the phone's browser)
   - Top-up (CONTROLLED, test site only; the site owner allowed top-ups on this test environment, and you
     should also test the top-up flow itself): at most 1 top-up per phone per run, and ONLY the smallest
     plan (currently NT$150; coins are 100 per NT$1, so NT$150 should show 15,000 coins: trust what the
-    screen says and report any mismatch). Open it from the balance button at the top bar. Do it only when
-    the balance is below the lowest allowed bet amount (currently 1,000). Observe and record EVERY step
+    screen says and report any mismatch). Open it from the balance button at the top bar. Do it
+    UNCONDITIONALLY, every run on every phone, even if the balance is already above the lowest bet amount
+    (both phones share one account, so the balance may already be high; testing the top-up flow itself is
+    the point). Observe and record EVERY step
     with a screenshot: entry point, plan choice, confirmation page, payment-method page, the success or
     failure screen, whether the balance updates immediately (leave the screen and come back to check), and
     whether a top-up record appears in the wallet / transaction history.
@@ -58,7 +60,7 @@ Web (the site in the phone's browser)
     STOP IMMEDIATELY. Type nothing, press no confirm / pay button, take a screenshot, and write in
     report.md exactly which step you stopped at and the address shown. You have no payment data and must
     NEVER invent, guess or borrow any. After a brake, do not retry and do not bet; continue the other checks.
-  - Betting: only AFTER a top-up has succeeded (or if the balance was already enough). At most 2 bets per
+  - Betting: only AFTER the top-up has succeeded, or if the balance was already enough (at least the lowest bet amount) even though the top-up was braked or failed. At most 2 bets per
     phone per run, each with the LOWEST allowed amount (currently 1,000). After each bet check the
     position, the prediction history and the wallet history, and report whether the balance change is
     consistent with the top-up and the bet amounts (write the arithmetic in the report). If the top-up
