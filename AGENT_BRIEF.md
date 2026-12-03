@@ -29,6 +29,12 @@ Web (the site in the phone's browser)
   opens a new tab brings it to the front; `back` closes it.
 
 ## Rules
+- SAFETY RULES FOR THE PMK TEST SITE (these override every other rule below, including the ones about creating accounts, forms and test e-mails):
+  - Do NOT try to log in or sign up. Do not use any e-mail, phone number or password.
+  - Do NOT fill in or submit any form or input field.
+  - Do NOT tap any bet / buy / purchase / confirm / deposit / pay type button. Browse and read only.
+  - A step that needs login or a form is a finding: note it and move on, never work around it.
+  - Write the report (report.md and the persona's opinion) in Traditional Chinese as used in Taiwan.
 - Take a screenshot after EVERY action and look at it before the next one. Number them in order.
 - Never clear app data or reinstall. Never use a real e-mail: use the test address pattern
   given in your persona (`email`), or `success+<persona>@simulator.amazonses.com`.

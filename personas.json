@@ -214,5 +214,23 @@
     "locale": "en-IN",
     "geo": [12.9716, 77.5946],
     "device": {"name": "Galaxy S24, Chrome (Chromium)", "emulate": "Galaxy S24", "theme": "light", "increase_contrast": true}
+  },
+  {
+    "id": "pmk_iphone",
+    "platform": "web",
+    "profile": "台灣一般上班族，28 歲，用舊款 iPhone SE 單手瀏覽，第一次接觸預測市場，不太懂賠率與盤口這些詞。請全程用繁體中文思考與回報。",
+    "goal": "看懂這個網站是做什麼的、怎麼玩、主要有哪些內容，只瀏覽與閱讀，不登入、不註冊、不下注。",
+    "locale": "zh-TW",
+    "geo": [25.033, 121.5654],
+    "device": {"name": "iPhone SE, Safari (WebKit)", "emulate": "iPhone SE", "theme": "light"}
+  },
+  {
+    "id": "pmk_pixel",
+    "platform": "web",
+    "profile": "台灣一般用戶，35 歲，習慣晚上用 Pixel 7 開深色模式滑手機，第一次接觸預測市場，只想先看看有什麼題目。請全程用繁體中文思考與回報。",
+    "goal": "瀏覽首頁與各個頁面，判斷內容是否看得懂、版面在深色模式下是否清楚，只瀏覽與閱讀，不登入、不註冊、不下注。",
+    "locale": "zh-TW",
+    "geo": [25.033, 121.5654],
+    "device": {"name": "Pixel 7, Chrome (Chromium)", "emulate": "Pixel 7", "theme": "dark"}
   }
 ]
