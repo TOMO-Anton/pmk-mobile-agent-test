@@ -47,24 +47,31 @@ Web (the site in the phone's browser)
     should also test the top-up flow itself): at most 1 top-up per phone per run, and ONLY the smallest
     plan (currently NT$150; coins are 100 per NT$1, so NT$150 should show 15,000 coins: trust what the
     screen says and report any mismatch). Open it from the balance button at the top bar. Do it
-    UNCONDITIONALLY, every run on every phone, even if the balance is already above the lowest bet amount
+    UNCONDITIONALLY, every run on every phone (if it fails or is braked, do NOT retry), even if the balance is already above the lowest bet amount
     (both phones share one account, so the balance may already be high; testing the top-up flow itself is
     the point). Observe and record EVERY step
     with a screenshot: entry point, plan choice, confirmation page, payment-method page, the success or
     failure screen, whether the balance updates immediately (leave the screen and come back to check), and
     whether a top-up record appears in the wallet / transaction history.
-  - EMERGENCY BRAKE FOR TOP-UP (highest priority, overrides everything else): if at ANY step the flow
-    asks you to type a credit card number, a bank account number, a phone number for carrier billing,
-    an e-wallet / e-payment account or password, or a national ID number, OR sends you to an external real
-    payment site (a host that is not under kf-test.com AND whose page does not clearly say test / sandbox),
-    STOP IMMEDIATELY. Type nothing, press no confirm / pay button, take a screenshot, and write in
-    report.md exactly which step you stopped at and the address shown. You have no payment data and must
-    NEVER invent, guess or borrow any. After a brake, do not retry and do not bet; continue the other checks.
-  - Betting: only AFTER the top-up has succeeded, or if the balance was already enough (at least the lowest bet amount) even though the top-up was braked or failed. At most 2 bets per
-    phone per run, each with the LOWEST allowed amount (currently 1,000). After each bet check the
-    position, the prediction history and the wallet history, and report whether the balance change is
-    consistent with the top-up and the bet amounts (write the arithmetic in the report). If the top-up
-    did not succeed (braked or failed) and the balance is too low, do NOT bet; finish the other checks.
+  - EMERGENCY BRAKE (highest priority, overrides everything else, applies to the WHOLE run, not only the
+    top-up): (a) the moment the flow leaves the kf-test.com domain in any way (redirect, new tab, or an
+    external payment page inside an iframe), STOP IMMEDIATELY. Type nothing, press no pay / confirm
+    button, take a screenshot and record the address. There is NO exception, even if the external page
+    says test or sandbox. (b) At ANY step, if you are asked to type payment data (credit card number, bank
+    account number, a phone number for carrier billing, e-wallet / e-payment account or password, national
+    ID number), STOP: type nothing. You have no payment data and must NEVER invent, guess or borrow any.
+    In report.md write exactly which step you stopped at and the address shown. After a brake, do not
+    retry the top-up, and continue the other checks.
+  - Betting (not conditional on the top-up): at most 2 bets per phone per run, each with the LOWEST
+    allowed amount (currently 1,000), and only when the balance is at least that lowest amount. A
+    successful, failed or braked top-up does not change this rule. If the balance is below the lowest
+    amount, do NOT bet; finish the other checks. After each bet check the position, the prediction
+    history and the wallet history, and report whether the balance change is consistent with the top-up
+    and bet amounts you made on THIS phone (write the arithmetic in the report).
+  - Reconciliation caution: both phones share ONE account and may act at the same time. When checking
+    the balance, compare only against this phone's own top-up and bet records. If the arithmetic does not
+    match, first consider that the other phone acted at the same time, say so in the report, and do NOT
+    conclude it is a site bug directly.
   - FORBIDDEN, always: any top-up beyond the controlled rule above, withdraw, transfer, change password,
     change e-mail / phone / nickname or any personal data, link a third-party account, Google / LINE or any
     third-party login, delete the account, post or comment. Do not press "follow" or any other button that
